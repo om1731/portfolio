@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Om Sharma — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#10141a;
+    --bg-alt:#161b23;
+    --bg-card:#1a2029;
+    --text:#eceef1;
+    --text-dim:#93a0b0;
+    --text-faint:#5c6878;
+    --accent:#e8a33d;
+    --accent-2:#4fa8a0;
+    --line:#262e3a;
+    --line-soft:#1e2530;
+    --radius:10px;
+    --max:920px;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--accent); color:#10141a;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(16,20,26,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:var(--max); margin:0 auto;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px; letter-spacing:0.02em; color:var(--text);
+    text-decoration:none;
+  }
+  .nav-mark span{color:var(--accent);}
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em;
+    text-decoration:none; color:var(--text-dim);
+    transition:color 0.2s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--accent);}
+  @media (max-width:640px){ .nav-links{gap:16px;} .nav-links a{font-size:11px;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 56px; border-bottom:1px solid var(--line-soft);}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:start;}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr; gap:40px;} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--accent-2); margin:0 0 18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--accent-2); display:inline-block;}
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:clamp(2.1rem, 4.4vw, 3.1rem);
+    line-height:1.08; margin:0 0 20px; letter-spacing:-0.01em;
+  }
+  h1 .accent{color:var(--accent);}
+
+  .hero-sub{
+    font-size:17px; color:var(--text-dim); max-width:46ch; margin:0 0 28px;
+  }
+  .hero-sub strong{color:var(--text); font-weight:600;}
+
+  .hero-links{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:32px;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.03em;
+    padding:10px 18px; border-radius:6px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line); color:var(--text);
+    transition:border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+  }
+  .btn:hover, .btn:focus-visible{border-color:var(--accent); color:var(--accent); transform:translateY(-1px);}
+  .btn.primary{background:var(--accent); color:#10141a; border-color:var(--accent); font-weight:600;}
+  .btn.primary:hover{color:#10141a; filter:brightness(1.08);}
+
+  .vector-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-faint);
+    border:1px solid var(--line-soft); border-radius:5px; padding:6px 10px;
+    display:inline-flex; gap:8px; width:fit-content;
+  }
+  .vector-tag b{color:var(--accent-2); font-weight:500;}
+
+  /* ---------- demo card ---------- */
+  .demo-card{
+    background:var(--bg-card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:22px 22px 24px;
+  }
+  .demo-title{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.05em;
+    text-transform:uppercase; color:var(--text-faint); margin:0 0 4px;
+  }
+  .demo-heading{
+    font-family:'Space Grotesk', sans-serif; font-size:17px; font-weight:600;
+    margin:0 0 4px; color:var(--text);
+  }
+  .demo-desc{font-size:13.5px; color:var(--text-dim); margin:0 0 20px;}
+
+  .slider-row{margin-bottom:14px;}
+  .slider-label{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);
+    margin-bottom:6px; text-transform:uppercase; letter-spacing:0.04em;
+  }
+  .slider-label span.val{color:var(--accent-2); font-weight:600;}
+  input[type="range"]{
+    -webkit-appearance:none; width:100%; height:4px; border-radius:2px;
+    background:var(--line); outline:none; cursor:pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:15px; height:15px; border-radius:50%;
+    background:var(--accent); border:2px solid #10141a; cursor:pointer;
+    box-shadow:0 0 0 1px var(--line);
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:15px; height:15px; border-radius:50%; background:var(--accent);
+    border:2px solid #10141a; cursor:pointer;
+  }
+
+  .demo-result{
+    margin-top:20px; padding-top:18px; border-top:1px dashed var(--line);
+  }
+  .result-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--text-faint); margin-bottom:10px;
+  }
+  .item-row{
+    display:flex; align-items:center; gap:10px; margin-bottom:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+  }
+  .item-name{width:150px; flex-shrink:0; color:var(--text-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .item-row.top .item-name{color:var(--text); font-weight:600;}
+  .item-bar-track{flex:1; height:6px; background:var(--line-soft); border-radius:3px; overflow:hidden;}
+  .item-bar-fill{height:100%; background:var(--accent-2); border-radius:3px; transition:width 0.25s ease;}
+  .item-row.top .item-bar-fill{background:var(--accent);}
+  .item-score{width:38px; text-align:right; color:var(--text-faint); flex-shrink:0;}
+  .demo-footnote{
+    margin-top:16px; font-size:11.5px; color:var(--text-faint); font-family:'IBM Plex Mono', monospace;
+    line-height:1.5;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;}
+  section.tight{padding:52px 0;}
+  .section-head{margin-bottom:36px;}
+  .section-num{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-faint);
+    letter-spacing:0.08em;
+  }
+  h2{
+    font-family:'Space Grotesk', sans-serif; font-size:1.7rem; font-weight:600;
+    margin:6px 0 0; letter-spacing:-0.01em;
+  }
+
+  .about-text{font-size:16px; color:var(--text-dim); max-width:68ch;}
+  .about-text strong{color:var(--text); font-weight:600;}
+
+  .edu-item{
+    display:flex; justify-content:space-between; gap:24px;
+    padding:18px 0; border-bottom:1px solid var(--line-soft);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-name{font-weight:600; font-size:15.5px;}
+  .edu-detail{color:var(--text-dim); font-size:14px; margin-top:3px;}
+  .edu-meta{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--text-faint);
+    text-align:right; white-space:nowrap;
+  }
+  @media (max-width:560px){ .edu-item{flex-direction:column; gap:6px;} .edu-meta{text-align:left;} }
+
+  /* ---------- projects ---------- */
+  .project{
+    background:var(--bg-alt); border:1px solid var(--line-soft); border-radius:var(--radius);
+    padding:30px 30px 28px; margin-bottom:24px;
+  }
+  .project-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:20px;
+    margin-bottom:6px; flex-wrap:wrap;
+  }
+  .project-title{
+    font-family:'Space Grotesk', sans-serif; font-size:1.25rem; font-weight:600;
+  }
+  .project-links{display:flex; gap:10px; flex-shrink:0;}
+  .project-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; text-decoration:none;
+    color:var(--text-dim); border-bottom:1px solid var(--line); padding-bottom:1px;
+    transition:color 0.2s ease, border-color 0.2s ease;
+  }
+  .project-links a:hover, .project-links a:focus-visible{color:var(--accent); border-color:var(--accent);}
+  .project-stack{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent-2);
+    margin-bottom:16px;
+  }
+  .project ul{margin:0; padding-left:20px; color:var(--text-dim); font-size:14.5px;}
+  .project li{margin-bottom:8px;}
+  .project li strong{color:var(--text); font-weight:600;}
+  .project-formula{
+    margin-top:16px; padding:12px 16px; background:var(--bg-card);
+    border:1px solid var(--line-soft); border-radius:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--text-dim);
+    overflow-x:auto; white-space:nowrap;
+  }
+  .project-formula b{color:var(--accent-2);}
+
+  /* ---------- skills ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+    gap:22px;
+  }
+  .skill-group-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--accent-2); margin-bottom:10px;
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    border:1px solid var(--line); border-radius:5px; padding:5px 10px;
+    color:var(--text-dim);
+  }
+
+  /* ---------- achievements ---------- */
+  .ach-list{list-style:none; margin:0; padding:0;}
+  .ach-list li{
+    display:flex; gap:14px; align-items:flex-start;
+    padding:14px 0; border-bottom:1px solid var(--line-soft); font-size:15px; color:var(--text-dim);
+  }
+  .ach-list li:last-child{border-bottom:none;}
+  .ach-mark{color:var(--accent); font-family:'IBM Plex Mono', monospace; flex-shrink:0;}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line-soft); padding:44px 0 40px;}
+  .footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .footer-title{font-family:'Space Grotesk', sans-serif; font-size:1.4rem; font-weight:600; margin:0 0 6px;}
+  .footer-sub{color:var(--text-dim); font-size:14px; margin:0;}
+  .footer-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .footer-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; text-decoration:none;
+    color:var(--text-dim); transition:color 0.2s ease;
+  }
+  .footer-links a:hover, .footer-links a:focus-visible{color:var(--accent);}
+  .footer-bottom{
+    margin-top:32px; font-family:'IBM Plex Mono', monospace; font-size:11px;
+    color:var(--text-faint);
+  }
+
+  a:focus-visible, input:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-mark" href="#top">OM<span>.</span>SHARMA</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Full Stack Developer · AI/ML Undergraduate</p>
+        <h1>Building systems that <span class="accent">decide</span>, not just display.</h1>
+        <p class="hero-sub">
+          3rd-year B.Tech student in Artificial Intelligence &amp; Machine Learning at GL Bajaj Institute of Technology and Management.
+          I build full-stack applications with real decision logic underneath — from a contextual-bandit
+          recommendation engine to an AI-integrated resume builder — and I'm looking for a
+          <strong>Software Development Internship</strong>.
+        </p>
+        <div class="hero-links">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn" href="https://github.com/om1731" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/om-sharma-73998b2b3" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://leetcode.com/u/om__/" target="_blank" rel="noopener">LeetCode ↗</a>
+        </div>
+        <div class="vector-tag">[ <b>F</b>ocus · <b>G</b>ym · <b>H</b>ome · <b>C</b>ommute · <b>L</b>ate-night ] — the context vector behind my flagship project, live on the right →</div>
+      </div>
+
+      <div class="demo-card">
+        <p class="demo-title">Interactive · try it</p>
+        <p class="demo-heading">What would you recommend right now?</p>
+        <p class="demo-desc">A simplified taste of the context-matching logic from my Context-Aware Recommendation Engine. Move the sliders to describe your situation — the ranking updates live.</p>
+
+        <div class="slider-row">
+          <div class="slider-label"><span>Focus Mode</span><span class="val" id="v-focus">50</span></div>
+          <input type="range" min="0" max="100" value="50" id="s-focus">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Gym / Workout</span><span class="val" id="v-gym">20</span></div>
+          <input type="range" min="0" max="100" value="20" id="s-gym">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Home Leisure</span><span class="val" id="v-home">30</span></div>
+          <input type="range" min="0" max="100" value="30" id="s-home">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Commute</span><span class="val" id="v-commute">10</span></div>
+          <input type="range" min="0" max="100" value="10" id="s-commute">
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Late Night</span><span class="val" id="v-late">15</span></div>
+          <input type="range" min="0" max="100" value="15" id="s-late">
+        </div>
+
+        <div class="demo-result">
+          <p class="result-label">Ranked by context match</p>
+          <div id="results"></div>
+          <p class="demo-footnote">Simplified for the browser — a weighted dot product against 6 tagged items. The real engine ranks 40 items across 4 formats using a LinUCB contextual bandit with online ridge regression. Details in Project 01 below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">01 · About</p>
+        <h2>What I actually do</h2>
+      </div>
+      <p class="about-text">
+        I'm most interested in the layer just underneath the interface — <strong>the logic that decides what a user sees</strong>.
+        My projects pair ordinary full-stack plumbing (React, Node.js, Express, SQL/NoSQL databases) with a piece of
+        real decision-making: a bandit algorithm that learns from clicks, or an LLM call that rewrites a sentence for
+        clarity. I also spend a lot of time on data structures and algorithms — <strong>200+ problems solved on LeetCode</strong> —
+        because the same instinct that makes a recommendation engine efficient is the one that makes an interview solution efficient.
+      </p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">02 · Education</p>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">GL Bajaj Institute of Technology and Management</div>
+          <div class="edu-detail">B.Tech in Artificial Intelligence &amp; Machine Learning · CGPA 7.725/10</div>
+        </div>
+        <div class="edu-meta">Greater Noida, UP<br>2023 – Present</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">City Montessori School</div>
+          <div class="edu-detail">Class XII (CBSE) · 89.75%</div>
+        </div>
+        <div class="edu-meta">Lucknow, UP<br>2021 – 2022</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">03 · Projects</p>
+        <h2>Selected work</h2>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <div class="project-title">Context-Aware Content Recommendation Engine</div>
+          <div class="project-links">
+            <a href="https://context-aware-recommendations.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+            <a href="https://github.com/om1731/context-aware-recommendations" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+        <p class="project-stack">Node.js · Express · SQLite · June–July 2026</p>
+        <ul>
+          <li><strong>What it is:</strong> a unified content platform — a hybrid of Spotify, YouTube, and Medium — recommending 40 items across 4 formats, each tagged with a 5-dimensional context vector: Focus Mode, Gym/Workout, Home Leisure, Commute, Late Night.</li>
+          <li><strong>How it decides:</strong> a LinUCB (Linear Upper Confidence Bound) contextual multi-armed bandit, using online ridge regression to balance exploiting known preferences against exploring under-tried items.</li>
+          <li><strong>Under the hood:</strong> RESTful APIs in Node.js/Express, per-item parameter matrices and interaction logs persisted in SQLite, designed for a future Redis caching layer to bring inference latency under 10ms at scale.</li>
+        </ul>
+        <div class="project-formula">
+          UCB Score(a) = <b>θₐᵀxₜ</b> + α·√(<b>xₜᵀAₐ⁻¹xₜ</b>) &nbsp; — exploitation term + exploration bonus, updated on every click.
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <div class="project-title">AI-Powered Resume Builder</div>
+          <div class="project-links">
+            <a href="https://ai-resume-builder-d4xd.onrender.com" target="_blank" rel="noopener">Live demo ↗</a>
+            <a href="https://github.com/om1731" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+        <p class="project-stack">Node.js · Express · SQLite · Google Gemini API</p>
+        <ul>
+          <li><strong>What it is:</strong> a live, interactive resume builder with a real-time side-by-side preview and three templates — Modern Indigo, Elegant Georgia, Minimalist Tech.</li>
+          <li><strong>AI features:</strong> one-click <em>AI Polish</em> for professional rewriting, auto-generated action-verb bullet points per role, and job-description tailoring that surfaces missing keywords and drafts a matching summary.</li>
+          <li><strong>Engineering details:</strong> Google's Gemini API (gemini-1.5-flash) called server-side to keep the API key off the client, debounced autosave to SQLite, and pixel-perfect PDF export via custom print stylesheets.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">04 · Skills</p>
+        <h2>Toolbox</h2>
+      </div>
+      <div class="skills-grid">
+        <div>
+          <div class="skill-group-label">Languages</div>
+          <div class="chip-row">
+            <span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">Python</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-label">Frameworks / Libraries</div>
+          <div class="chip-row">
+            <span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Bootstrap</span><span class="chip">Tailwind CSS</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-label">Databases</div>
+          <div class="chip-row">
+            <span class="chip">SQLite</span><span class="chip">MongoDB (NoSQL)</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-label">Tools &amp; Platforms</div>
+          <div class="chip-row">
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Render</span><span class="chip">Vercel</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-label">APIs</div>
+          <div class="chip-row">
+            <span class="chip">Google Gemini API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-num">05 · Achievements</p>
+        <h2>Track record</h2>
+      </div>
+      <ul class="ach-list">
+        <li><span class="ach-mark">✓</span> Solved 200+ Data Structures &amp; Algorithms problems on LeetCode (<a href="https://leetcode.com/u/om__/" target="_blank" rel="noopener">@om__</a>)</li>
+        <li><span class="ach-mark">✓</span> Participated in Smart India Hackathon (SIH)</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">Let's talk.</p>
+        <p class="footer-sub">Open to Software Development Internships — full-stack, backend, or applied AI.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:som508822@gmail.com">som508822@gmail.com ↗</a>
+        <a href="https://github.com/om1731" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/om-sharma-73998b2b3" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://leetcode.com/u/om__/" target="_blank" rel="noopener">LeetCode ↗</a>
+      </div>
+    </div>
+    <p class="footer-bottom">Greater Noida, Uttar Pradesh, India · Om Sharma, 2026</p>
+  </div>
+</footer>
+
+<script>
+  const items = [
+    { name: "Lo-fi Focus Mix", format:"Audio", v:[0.90,0.10,0.30,0.20,0.40] },
+    { name: "HIIT Cardio Blast", format:"Video", v:[0.05,0.95,0.10,0.05,0.10] },
+    { name: "Sunday Longform Essay", format:"Article", v:[0.40,0.00,0.90,0.10,0.30] },
+    { name: "Daily News Briefing", format:"Podcast", v:[0.20,0.10,0.20,0.95,0.10] },
+    { name: "Midnight Ambient Set", format:"Audio", v:[0.30,0.00,0.50,0.10,0.95] },
+    { name: "Quick Desk Stretch", format:"Video", v:[0.30,0.60,0.20,0.30,0.10] },
+  ];
+
+  const sliders = {
+    focus: document.getElementById('s-focus'),
+    gym: document.getElementById('s-gym'),
+    home: document.getElementById('s-home'),
+    commute: document.getElementById('s-commute'),
+    late: document.getElementById('s-late'),
+  };
+  const vals = {
+    focus: document.getElementById('v-focus'),
+    gym: document.getElementById('v-gym'),
+    home: document.getElementById('v-home'),
+    commute: document.getElementById('v-commute'),
+    late: document.getElementById('v-late'),
+  };
+  const resultsEl = document.getElementById('results');
+
+  function compute(){
+    const ctx = [
+      sliders.focus.value/100,
+      sliders.gym.value/100,
+      sliders.home.value/100,
+      sliders.commute.value/100,
+      sliders.late.value/100,
+    ];
+    Object.keys(vals).forEach(k => vals[k].textContent = sliders[k].value);
+
+    const scored = items.map(it => {
+      const dot = it.v.reduce((sum, x, i) => sum + x*ctx[i], 0);
+      const norm = Math.sqrt(it.v.reduce((s,x)=>s+x*x,0)) * Math.sqrt(ctx.reduce((s,x)=>s+x*x,0) || 1);
+      const score = norm ? dot/norm : 0;
+      return { ...it, score };
+    }).sort((a,b) => b.score - a.score);
+
+    const max = scored[0].score || 1;
+    resultsEl.innerHTML = scored.map((it, i) => `
+      <div class="item-row ${i===0 ? 'top' : ''}">
+        <div class="item-name">${it.name}</div>
+        <div class="item-bar-track"><div class="item-bar-fill" style="width:${Math.max(4, (it.score/max)*100)}%"></div></div>
+        <div class="item-score">${(it.score*100).toFixed(0)}%</div>
+      </div>
+    `).join('');
+  }
+
+  Object.values(sliders).forEach(s => s.addEventListener('input', compute));
+  compute();
+</script>
+
+</body>
+</html>
